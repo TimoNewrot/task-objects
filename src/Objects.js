@@ -8,7 +8,7 @@
   Объект после манипуляций следует вернуть в качестве результата работы функции.
 */
 export function personUpdate(data) {
-   if (data.gender === 'female') {
+  if (data.gender === 'female') {
     delete data.age;
   } else if (data.gender === 'male') {
     if (!('income' in data)) {
@@ -23,14 +23,14 @@ export function personUpdate(data) {
   Верните список названий этих полей в алфавитном порядке в виде массива строк.
 */
 export function objectFieldsList(obj1, obj2, obj3) {
-}
- const fields = new Set();
+  const fields = new Set();
   for (const obj of [obj1, obj2, obj3]) {
     for (const key of Object.keys(obj)) {
       fields.add(key);
     }
   }
   return Array.from(fields).sort();
+}
 
 /*
   Верните в результате работы функции массив с клонами объекта obj.
@@ -38,11 +38,28 @@ export function objectFieldsList(obj1, obj2, obj3) {
   Количество клонов - count.
 */
 export function objectClone(obj, count) {
-   const clones = [];
+  const clones = [];
   for (let i = 0; i < count; i++) {
     const clone = deepClone(obj);
     clone.id = i;
     clones.push(clone);
   }
   return clones;
+}
+
+function deepClone(value) {
+  if (value === null || typeof value !== 'object') {
+    return value;
+  }
+  if (Array.isArray(value)) {
+    return value.map(deepClone);
+  }
+  if (value instanceof Date) {
+    return new Date(value.getTime());
+  }
+  const result = {};
+  for (const key of Object.keys(value)) {
+    result[key] = deepClone(value[key]);
+  }
+  return result;
 }
